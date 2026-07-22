@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekram Kumdin — Cloud & DevOps Engineer</title>
+<meta name="description" content="Portfolio of Ekram Kumdin, Cloud & DevOps Engineer — AWS, Azure, Terraform, Kubernetes, observability and reliability.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f0c; --bg2:#0d1410; --card:#111a14; --border:#1e2b22;
+  --text:#e8f0ea; --muted:#8fa398;
+  --accent:#3dff8f; --accent-ink:#05140b; --accent-dim:rgba(61,255,143,0.12);
+  --shadow:0 12px 40px rgba(0,0,0,0.4);
+}
+[data-theme="light"]{
+  --bg:#f4f7f4; --bg2:#eef2ee; --card:#ffffff; --border:#dbe4dd;
+  --text:#101a13; --muted:#5c6e62;
+  --accent:#0a9552; --accent-ink:#ffffff; --accent-dim:rgba(10,149,82,0.1);
+  --shadow:0 12px 40px rgba(20,40,28,0.1);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:'Space Grotesk',sans-serif; transition:background .35s,color .35s;}
+a{color:var(--accent); text-decoration:none;}
+a:hover{color:var(--accent);}
+.mono{font-family:'JetBrains Mono',monospace;}
+.wrap{max-width:1100px; margin:0 auto; padding:0 40px;}
+h2{font-size:34px; font-weight:700; margin:0 0 36px;}
+.kicker{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent); margin-bottom:10px;}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* nav */
+nav{position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 40px; background:color-mix(in srgb,var(--bg) 82%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border);}
+nav .logo{font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:var(--accent);}
+nav .links{display:flex; align-items:center; gap:22px; font-size:14px;}
+nav .links a{color:var(--muted);}
+nav .links a:hover{color:var(--accent);}
+#themeToggle{font-family:'JetBrains Mono',monospace; font-size:12px; padding:7px 14px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer;}
+#themeToggle:hover{border-color:var(--accent); color:var(--accent);}
+
+/* hero */
+.hero{display:grid; grid-template-columns:1.4fr 1fr; gap:56px; align-items:center; padding-top:80px; padding-bottom:64px; animation:fadeUp .7s ease both;}
+.hero-left{display:flex; flex-direction:column; gap:20px;}
+.status{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent); display:flex; align-items:center; gap:8px;}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--accent); animation:pulse 2s infinite;}
+h1{font-size:56px; font-weight:700; line-height:1.05; margin:0; letter-spacing:-.02em;}
+h1 .green{color:var(--accent);}
+.typeline{font-family:'JetBrains Mono',monospace; font-size:17px; color:var(--muted); min-height:26px;}
+.cursor{display:inline-block; width:9px; height:18px; background:var(--accent); vertical-align:middle; margin-left:2px; animation:blink 1s step-end infinite;}
+.hero p{font-size:17px; line-height:1.65; color:var(--muted); margin:0; max-width:540px; text-wrap:pretty;}
+.btns{display:flex; gap:14px; flex-wrap:wrap; margin-top:6px;}
+.btn-primary{display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:var(--accent-ink); font-weight:600; font-size:15px; padding:12px 22px; border-radius:10px; transition:transform .15s;}
+.btn-primary:hover{transform:translateY(-2px); color:var(--accent-ink);}
+.btn-ghost{display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:14px; padding:12px 22px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text);}
+.btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+.photo-card{border-radius:16px; overflow:hidden; border:1px solid var(--border); box-shadow:var(--shadow); background:var(--card); width:100%; max-width:340px; margin:0 auto;}
+.photo-bar{display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:1px solid var(--border); background:var(--bg2);}
+.photo-bar span{width:10px; height:10px; border-radius:50%;}
+.photo-bar .fn{width:auto; height:auto; border-radius:0; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); margin-left:8px;}
+.photo-card img{display:block; width:100%; aspect-ratio:1/1.1; object-fit:cover;}
+.photo-cap{padding:12px 16px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);}
+
+/* metrics */
+.metrics{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; padding-bottom:72px;}
+.metric{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px;}
+.metric:hover{border-color:var(--accent);}
+.metric .num{font-family:'JetBrains Mono',monospace; font-size:34px; font-weight:700; color:var(--accent);}
+.metric .lbl{font-size:14px; color:var(--muted); margin-top:6px;}
+
+/* timeline */
+.job{display:grid; grid-template-columns:200px 28px 1fr; gap:0 20px;}
+.job .when{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--muted); padding-top:4px; text-align:right;}
+.job .rail{display:flex; flex-direction:column; align-items:center;}
+.job .node{width:12px; height:12px; border-radius:50%; background:var(--accent); margin-top:6px; box-shadow:0 0 0 4px var(--accent-dim);}
+.job .node.hollow{background:var(--bg); border:2px solid var(--accent); box-shadow:none;}
+.job .line{width:2px; flex:1; background:var(--border);}
+.job .body{padding-bottom:36px;}
+.job h3{margin:0; font-size:19px;}
+.job h3 .co{color:var(--accent);}
+.job h3 .loc{font-size:13px; color:var(--muted); font-weight:400;}
+.job ul{margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:15px; line-height:1.7;}
+
+/* projects */
+.band{background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:72px 0;}
+.cards3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+.proj{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; display:flex; flex-direction:column; gap:12px; transition:transform .2s;}
+.proj:hover{transform:translateY(-4px); border-color:var(--accent);}
+.proj .cat{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent);}
+.proj h3{margin:0; font-size:20px;}
+.proj p{margin:0; font-size:14.5px; line-height:1.65; color:var(--muted); text-wrap:pretty;}
+.tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;}
+.tag{font-family:'JetBrains Mono',monospace; font-size:11.5px; padding:4px 10px; border-radius:999px; background:var(--accent-dim); color:var(--accent);}
+
+/* skills */
+.skills{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+.skill-card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px;}
+.skill-card .key{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent); margin-bottom:12px;}
+.chips{display:flex; gap:8px; flex-wrap:wrap;}
+.chip{font-size:13px; padding:5px 12px; border-radius:8px; border:1px solid var(--border); color:var(--text);}
+
+/* certs */
+.cert{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; flex-direction:column; gap:8px;}
+.cert:hover{border-color:var(--accent);}
+.cert .brand{display:flex; align-items:center; gap:10px;}
+.cert .brand img{width:34px; height:34px; object-fit:contain;}
+.cert .brand span{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:.08em;}
+.cert .name{font-size:17px; font-weight:600;}
+.cert .ok{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent);}
+.edu{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.edu-card{background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:20px 24px; display:flex; justify-content:space-between; align-items:center; gap:12px;}
+.edu-card .deg{font-size:15px; font-weight:600;}
+.edu-card .sch{font-size:13px; color:var(--muted);}
+.edu-card .yr{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);}
+
+/* contact */
+.contact{background:var(--bg2); border-top:1px solid var(--border);}
+.contact .inner{display:flex; flex-direction:column; align-items:center; text-align:center; gap:18px; padding:72px 40px 56px;}
+.contact h2{font-size:40px; margin:0; letter-spacing:-.02em;}
+.contact p{font-size:16px; color:var(--muted); margin:0; max-width:480px; text-wrap:pretty;}
+.footer{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); margin-top:28px;}
+
+/* chat widget */
+#chatFab{position:fixed; bottom:24px; right:24px; z-index:100; display:flex; align-items:center; justify-content:center; width:58px; height:58px; background:var(--accent); color:var(--accent-ink); border:none; border-radius:50%; cursor:pointer; box-shadow:var(--shadow); transition:transform .15s;}
+#chatFab:hover{transform:translateY(-2px) scale(1.05);}
+#chatPanel{position:fixed; bottom:96px; right:24px; z-index:100; width:360px; max-width:calc(100vw - 48px); max-height:calc(100vh - 140px); background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); display:none; flex-direction:column; overflow:hidden; animation:fadeUp .25s ease both;}
+#chatPanel.open{display:flex;}
+.chat-head{display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--bg2); border-bottom:1px solid var(--border);}
+.chat-head .t{font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:var(--accent);}
+.chat-head .s{font-size:12px; color:var(--muted);}
+.chat-head button{margin-left:auto; background:none; border:none; color:var(--muted); font-size:16px; cursor:pointer; padding:2px 6px;}
+.chat-head button:hover{color:var(--accent);}
+#chatLog{height:320px; flex:1; min-height:0; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px;}
+.msg{max-width:85%; padding:9px 13px; border-radius:12px; font-size:13.5px; line-height:1.55; white-space:pre-wrap; border:1px solid var(--border);}
+.msg.bot{align-self:flex-start; background:var(--bg2); color:var(--text);}
+.msg.user{align-self:flex-end; background:var(--accent-dim); color:var(--text);}
+.chat-input{display:flex; gap:8px; padding:12px; border-top:1px solid var(--border); background:var(--bg2);}
+.chat-input input{flex:1; background:var(--card); border:1px solid var(--border); border-radius:9px; padding:10px 12px; color:var(--text); font-size:13.5px; font-family:'Space Grotesk',sans-serif; outline:none;}
+.chat-input input:focus{border-color:var(--accent);}
+.chat-input button{background:var(--accent); color:var(--accent-ink); border:none; border-radius:9px; padding:0 16px; font-weight:600; font-size:13.5px; cursor:pointer;}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .metrics{grid-template-columns:repeat(2,1fr);}
+  .cards3,.skills{grid-template-columns:1fr;}
+  .edu{grid-template-columns:1fr;}
+  .job{grid-template-columns:90px 28px 1fr;}
+  .job .when{font-size:11px;}
+  h1{font-size:40px;}
+  nav{padding:14px 20px;}
+  .wrap{padding:0 20px;}
+  nav .links a:not(#themeToggle){display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ekram@kumdin:~$</div>
+  <div class="links">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certifications</a>
+    <a href="#contact">Contact</a>
+    <button id="themeToggle">light_mode</button>
+  </div>
+</nav>
+
+<section class="wrap hero">
+  <div class="hero-left">
+    <div class="status"><span class="dot"></span>available · Addis Ababa, Ethiopia</div>
+    <h1>Hi, I'm Ekram.<br>I keep the cloud <span class="green">boring</span> — in a good way.</h1>
+    <div class="typeline">&gt; <span id="typed"></span><span class="cursor"></span></div>
+    <p>Cloud &amp; DevOps engineer across AWS and Azure — infrastructure automation, observability, and reliability for high-availability, security-conscious platforms, including a compliance-driven medical AI system.</p>
+    <div class="btns">
+      <a class="btn-primary" href="/resume.pdf" download>↓ Download CV</a>
+      <a class="btn-ghost" href="/">$ open terminal-portfolio</a>
+    </div>
+  </div>
+  <div>
+    <div class="photo-card">
+      <div class="photo-bar"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span><span class="fn">whoami.png</span></div>
+      <img src="/image.png" alt="Ekram Kumdin">
+      <div class="photo-cap"><span style="color:var(--accent)">$</span> whoami → <span style="color:var(--text)">Ekram Kumdin · DevOps Engineer</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap metrics">
+  <div class="metric"><div class="num">~80%</div><div class="lbl">less manual provisioning via monitoring + auto-scaling</div></div>
+  <div class="metric"><div class="num">30+</div><div class="lbl">studios supported on scalable infra with zero downtime</div></div>
+  <div class="metric"><div class="num">3</div><div class="lbl">certifications — AWS ×2, CCNA</div></div>
+  <div class="metric"><div class="num">2</div><div class="lbl">clouds run in production — AWS &amp; Azure</div></div>
+</section>
+
+<section id="experience" class="wrap" style="padding-bottom:80px">
+  <div class="kicker">$ history --work</div>
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="when">04/2026 — present</div>
+    <div class="rail"><span class="node"></span><span class="line"></span></div>
+    <div class="body">
+      <h3>DevOps Engineer · <span class="co">Tenacious Intelligence Corp</span> <span class="loc">— USA, remote</span></h3>
+      <ul><li>Provisioned isolated environments with Terraform (IaC)</li><li>Trunk-based CI/CD with Release Please for automated versioned releases</li><li>Scalable infra deploying AI agents for 30+ studios with zero downtime</li></ul>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">04/2024 — present</div>
+    <div class="rail"><span class="node"></span><span class="line"></span></div>
+    <div class="body">
+      <h3>Infrastructure Manager / DevOps Engineer · <span class="co"><a href="https://www.10academy.org" target="_blank" style="color:inherit">10 Academy</a></span> <span class="loc">— USA, remote</span></h3>
+      <ul><li>Architected AWS infra with Terraform + Kubernetes for pan-African training programs</li><li>Prometheus/Grafana monitoring + automated scaling → ~80% less manual provisioning</li><li>Built GitHub Actions pipelines and the Tenx SaaS platform for one-click, isolated client environments</li><li>Troubleshoot production issues across environments and client accounts</li></ul>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">07/2024 — 12/2024</div>
+    <div class="rail"><span class="node hollow"></span><span class="line"></span></div>
+    <div class="body">
+      <h3>Infrastructure Manager &amp; Front-End Dev · <span class="co">Grailabs</span> <span class="loc">— South Africa, remote</span></h3>
+      <ul><li>Azure infra for a high-availability medical AI platform in a compliance-driven environment</li><li>Azure RBAC, security controls, and resource isolation for sensitive medical data</li><li>Kept the platform reliable during resource-intensive AI model training</li></ul>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">12/2022 — 04/2023</div>
+    <div class="rail"><span class="node hollow"></span><span class="line"></span></div>
+    <div class="body">
+      <h3>Front-End Developer · <span class="co">DAFTech Social ICT Solutions</span> <span class="loc">— Addis Ababa, on-site</span></h3>
+      <ul><li>Led responsive React.js apps; bridged stakeholders and engineering for on-time enterprise delivery</li></ul>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">09/2021 — 12/2022</div>
+    <div class="rail"><span class="node hollow"></span></div>
+    <div>
+      <h3>Academic &amp; Research Assistant · <span class="co">Adama S&amp;T University</span> <span class="loc">— Adama, on-site</span></h3>
+      <ul><li>Mentored students in C++ and Python; supported research in software efficiency and data science</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="band">
+  <div class="wrap">
+    <div class="kicker">$ ls ./case-studies</div>
+    <h2>Selected work</h2>
+    <div class="cards3">
+      <div class="proj">
+        <div class="cat">This site · Next.js · LLM</div>
+        <h3>DevOps Terminal Portfolio</h3>
+        <p>An interactive terminal + this graphical site — light/dark theming, a command interpreter, and an AI assistant that answers recruiter questions. Next.js, deployed on Vercel.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Vercel</span></div>
+        <div class="mono" style="display:flex; gap:16px; font-size:13px; margin-top:2px">
+          <a href="https://portfolio-six-iota-meypqlbclb.vercel.app/gui" target="_blank">live app ↗</a>
+          <a href="https://github.com/ikramkumdin/portfolio" target="_blank">code on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="cat">SaaS · AWS · Terraform</div>
+        <h3>Tenx SaaS platform</h3>
+        <p>One-click, isolated client environment provisioning for 10 Academy — Terraform, Kubernetes, and GitHub Actions turning days of setup into minutes.</p>
+        <div class="tags"><span class="tag">Kubernetes</span><span class="tag">GitHub Actions</span><span class="tag">Terraform</span></div>
+      </div>
+      <div class="proj">
+        <div class="cat">Healthcare · Azure · Security</div>
+        <h3>Medical AI platform infra</h3>
+        <p>High-availability Azure infrastructure for a compliance-driven medical AI product — RBAC, resource isolation, and uptime through heavy model-training loads.</p>
+        <div class="tags"><span class="tag">Azure RBAC</span><span class="tag">Compliance</span><span class="tag">HA</span></div>
+      </div>
+      <div class="proj">
+        <div class="cat">AI agents · CI/CD</div>
+        <h3>AI-agent deployment infra</h3>
+        <p>Scalable infrastructure serving AI agents to 30+ studios with zero downtime — trunk-based CI/CD and Release Please for fully automated versioned releases.</p>
+        <div class="tags"><span class="tag">Release Please</span><span class="tag">Trunk-based</span><span class="tag">Zero downtime</span></div>
+      </div>
+    </div>
+    <p class="mono" style="margin-top:24px; font-size:13px; color:var(--muted)">$ browse the code → <a href="https://github.com/ikramkumdin/AddisSoftware-test-project" target="_blank">AddisSoftware-test-project</a> · <a href="https://github.com/ikramkumdin/react-todos" target="_blank">react-todos</a> · <a href="https://github.com/ikramkumdin/OBSA" target="_blank">OBSA</a></p>
+  </div>
+</section>
+
+<section id="skills" class="wrap" style="padding-top:72px; padding-bottom:72px">
+  <div class="kicker">$ cat skills.yaml</div>
+  <h2>Skills matrix</h2>
+  <div class="skills">
+    <div class="skill-card"><div class="key">observability:</div><div class="chips"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Alert tuning</span><span class="chip">Dashboards</span></div></div>
+    <div class="skill-card"><div class="key">cloud:</div><div class="chips"><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Multi-account</span><span class="chip">Multi-env</span></div></div>
+    <div class="skill-card"><div class="key">iac_and_containers:</div><div class="chips"><span class="chip">Terraform</span><span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">HCL</span></div></div>
+    <div class="skill-card"><div class="key">ci_cd:</div><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">Azure DevOps</span><span class="chip">Auto-provisioning</span></div></div>
+    <div class="skill-card"><div class="key">security:</div><div class="chips"><span class="chip">IAM / RBAC</span><span class="chip">Vulnerability scanning</span><span class="chip">Secrets mgmt</span><span class="chip">Network security</span></div></div>
+    <div class="skill-card"><div class="key">code:</div><div class="chips"><span class="chip">Python</span><span class="chip">Shell</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">React.js</span><span class="chip">Tailwind</span></div></div>
+  </div>
+</section>
+
+<section id="certs" class="wrap" style="padding-bottom:80px">
+  <div class="kicker">$ verify --credentials</div>
+  <h2>Certifications &amp; education</h2>
+  <div class="cards3" style="margin-bottom:16px">
+    <div class="cert"><div class="brand"><img src="/aws.svg" alt="AWS"><span>AWS</span></div><div class="name">Certified Solutions Architect — Associate</div><div class="ok">✓ verified</div></div>
+    <div class="cert"><div class="brand"><img src="/aws.svg" alt="AWS"><span>AWS</span></div><div class="name">Certified Cloud Practitioner</div><div class="ok">✓ verified</div></div>
+    <div class="cert"><div class="brand"><img src="https://cdn.simpleicons.org/cisco/1BA0D7" alt="Cisco"><span>CISCO</span></div><div class="name">CCNA — Certified Network Associate</div><div class="ok">✓ verified</div></div>
+  </div>
+  <div class="edu">
+    <div class="edu-card"><div><div class="deg">M.Sc. Computer Science (Cloud Computing)</div><div class="sch">Adama S&amp;T University</div></div><div class="yr">2021–2023</div></div>
+    <div class="edu-card"><div><div class="deg">B.Sc. Computer Science &amp; Engineering</div><div class="sch">Adama S&amp;T University</div></div><div class="yr">2016–2021</div></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap inner">
+    <div class="kicker" style="margin:0">$ say_hello --to ekram</div>
+    <h2>Let's build something reliable.</h2>
+    <p>Open to DevOps and cloud infrastructure roles, and interesting freelance problems.</p>
+    <div class="btns" style="justify-content:center; margin-top:8px">
+      <a class="btn-primary" href="mailto:bintkumdin@gmail.com">bintkumdin@gmail.com</a>
+      <a class="btn-ghost" href="https://www.linkedin.com/in/ekram-kumdin/" target="_blank" style="font-family:'Space Grotesk',sans-serif">LinkedIn ↗</a>
+      <a class="btn-ghost" href="https://github.com/ikramkumdin" target="_blank" style="font-family:'Space Grotesk',sans-serif">GitHub ↗</a>
+      <a class="btn-ghost" href="https://instagram.com/ekramkumdin" target="_blank" style="font-family:'Space Grotesk',sans-serif">Instagram ↗</a>
+      <a class="btn-ghost" href="https://hackerrank.com/bintkumdin" target="_blank" style="font-family:'Space Grotesk',sans-serif">HackerRank ↗</a>
+    </div>
+    <div class="footer">© 2026 Ekram Kumdin · Addis Ababa, Ethiopia · built with too much uptime</div>
+  </div>
+</section>
+
+<div id="chatPanel">
+  <div class="chat-head">
+    <span class="dot" style="width:9px;height:9px"></span>
+    <span class="t">ekram-bot</span><span class="s">ask about my work</span>
+    <button id="chatClose">✕</button>
+  </div>
+  <div id="chatLog">
+    <div class="msg bot">Hi! I'm Ekram's AI assistant. Ask me anything about his experience, skills, or projects. 🟢</div>
+  </div>
+  <div class="chat-input">
+    <input id="chatText" placeholder="e.g. what did Ekram do at 10 Academy?">
+    <button id="chatSend">→</button>
+  </div>
+</div>
+<button id="chatFab" title="Chat with ekram-bot">
+  <svg id="fabIconChat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"></rect><path d="M8 9l2.5 2.5L8 14"></path><path d="M13 14h3"></path></svg>
+  <span id="fabIconClose" style="display:none; font-size:20px; font-weight:700; line-height:1">✕</span>
+</button>
+
+<script>
+// ---- theme toggle ----
+const root = document.documentElement;
+const toggle = document.getElementById('themeToggle');
+const saved = localStorage.getItem('ek-theme');
+if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+syncToggle();
+toggle.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  root.setAttribute('data-theme', next);
+  localStorage.setItem('ek-theme', next);
+  syncToggle();
+});
+// label shows the mode you'll switch TO
+function syncToggle(){ toggle.textContent = (root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); }
+
+// ---- typing effect ----
+const phrases = ["Cloud & DevOps Engineer","AWS Certified Solutions Architect","Terraform · Kubernetes · CI/CD","observability, reliability, automation"];
+const typedEl = document.getElementById('typed');
+let p = 0, i = 0, del = false, pause = 0;
+setInterval(() => {
+  const cur = phrases[p];
+  if (pause > 0) { pause--; return; }
+  if (!del) { i++; if (i === cur.length) { del = true; pause = 22; } }
+  else { i--; if (i === 0) { del = false; p = (p + 1) % phrases.length; pause = 4; } }
+  typedEl.textContent = cur.slice(0, i);
+}, 65);
+
+// ---- chat widget ----
+// NOTE: the AI reply requires an LLM backend. Set CHAT_ENDPOINT to your own API
+// (e.g. a small serverless function that proxies to the Anthropic API) that accepts
+// POST {system, messages:[{role,content}]} and returns {text}. Without it, the bot
+// shows a friendly fallback pointing visitors to email.
+const CHAT_ENDPOINT = "";
+const SYSTEM_PROMPT = "You are ekram-bot, a friendly AI assistant on the portfolio site of Ekram Kumdin, a Cloud & DevOps Engineer in Addis Ababa, Ethiopia (bintkumdin@gmail.com). Answer questions about Ekram concisely (2-4 sentences), warmly, in third person ('Ekram built...'). Facts: AWS Certified Solutions Architect Associate, AWS Cloud Practitioner, CCNA. M.Sc. Computer Science (Cloud Computing) and B.Sc. CS&E from Adama S&T University. Experience: DevOps Engineer at Tenacious Intelligence Corp (04/2026-present) - Terraform isolated environments, trunk-based CI/CD with Release Please, AI-agent infra for 30+ studios with zero downtime. Infrastructure Manager/DevOps at 10 Academy (04/2024-present) - AWS infra with Terraform+Kubernetes, Prometheus/Grafana cutting manual provisioning ~80%, GitHub Actions, built the Tenx SaaS platform. Infra Manager & Front-End Dev at Grailabs (2024) - Azure infra for a compliance-driven medical AI platform. Front-End Dev at DAFTech (2022-23, React.js). Skills: Terraform, Kubernetes, Docker, AWS, Azure, Prometheus, Grafana, GitHub Actions, IAM/RBAC, Python, Shell, Node.js, PostgreSQL, React.js. If asked something unrelated, politely steer back. Suggest emailing him for opportunities.";
+const panel = document.getElementById('chatPanel');
+const fab = document.getElementById('chatFab');
+const log = document.getElementById('chatLog');
+const input = document.getElementById('chatText');
+const history = [];
+let busy = false;
+function setOpen(open){
+  panel.classList.toggle('open', open);
+  document.getElementById('fabIconChat').style.display = open ? 'none' : 'block';
+  document.getElementById('fabIconClose').style.display = open ? 'block' : 'none';
+}
+fab.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+document.getElementById('chatClose').addEventListener('click', () => setOpen(false));
+function addMsg(role, text){
+  const d = document.createElement('div');
+  d.className = 'msg ' + (role === 'user' ? 'user' : 'bot');
+  d.textContent = text;
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  return d;
+}
+async function send(){
+  const q = input.value.trim();
+  if (!q || busy) return;
+  input.value = '';
+  addMsg('user', q);
+  history.push({ role: 'user', content: q });
+  busy = true;
+  const typing = addMsg('bot', 'ekram-bot is typing…');
+  try {
+    let text;
+    const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-10) }) });
+    text = (await r.json()).reply;
+    typing.textContent = text;
+    history.push({ role: 'assistant', content: text });
+  } catch (e) {
+    typing.textContent = 'Connection error — try again, or email bintkumdin@gmail.com.';
+  }
+  busy = false;
+  log.scrollTop = log.scrollHeight;
+}
+document.getElementById('chatSend').addEventListener('click', send);
+input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+</script>
+</body>
+</html>
