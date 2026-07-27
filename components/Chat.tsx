@@ -3,19 +3,32 @@
 import { useEffect, useRef, useState } from "react";
 import { askEkram, CHAT_SUGGESTIONS, type ChatMsg } from "@/lib/chat";
 
-/* ── Terminal: a self-contained answer that fetches on mount ──────────────── */
-export function ChatAnswer({ question }: { question: string }) {
+/* ── Terminal: a self-contained answer that fetches on mount ──────────────────
+   Receives the running conversation (so follow-ups have context) and reports
+   its reply back via onReply so the terminal can keep the session going. */
+export function ChatAnswer({
+  messages,
+  onReply,
+}: {
+  messages: ChatMsg[];
+  onReply?: (reply: string) => void;
+}) {
   const [reply, setReply] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
-    askEkram([{ role: "user", content: question }]).then((r) => {
-      if (alive) setReply(r);
+    askEkram(messages).then((r) => {
+      if (alive) {
+        setReply(r);
+        onReply?.(r);
+      }
     });
     return () => {
       alive = false;
     };
-  }, [question]);
+    // run once on mount — the messages for this turn are fixed
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="out para">

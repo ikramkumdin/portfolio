@@ -16,13 +16,14 @@ import {
 } from "@/lib/profile";
 import { THEME_NAMES, applyTheme, toggleTheme, loadTheme, currentTheme } from "@/lib/themes";
 import { ChatAnswer } from "@/components/Chat";
+import type { ChatMsg } from "@/lib/chat";
 
 type Entry = { cmd: string; output: ReactNode };
 
 // commands offered by Tab-autocomplete
 const COMMANDS = [
   "about", "projects", "experience", "education", "certificates",
-  "skills", "socials", "email", "resume",
+  "skills", "socials", "email", "cv", "resume",
   "neofetch", "gui", "theme", "themes", "help", "clear",
 ];
 
@@ -194,6 +195,7 @@ export default function Terminal() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const asciiRef = useRef<HTMLPreElement>(null);
   const infoRef = useRef<HTMLDivElement>(null);
+  const chatHistory = useRef<ChatMsg[]>([]); // running conversation for follow-ups
 
   useEffect(() => setUptime(computeUptime(birthDate)), [birthDate]);
 
@@ -349,7 +351,8 @@ export default function Terminal() {
               ["skills", "My tech stack"],
               ["socials", "My links — reach me (try: socials go 1)"],
               ["email", "Open my email"],
-              ["resume", "Download my CV"],
+              ["cv", "View my CV in the browser"],
+              ["resume", "View / download my CV"],
               ["gui", "Open the graphical portfolio"],
               ["theme", "Switch theme — try: theme go 1"],
               ["neofetch", "Re-print the profile card"],
@@ -553,12 +556,21 @@ export default function Terminal() {
       case "whoareyou":
         return <div className="out para"><b>{identity.name}</b> — {profile.role}.</div>;
 
-      case "resume":
-      case "cv":
+      case "cv": {
+        if (typeof window !== "undefined") window.location.href = "/cv";
         return (
           <div className="out para">
-            📄 <a href="/resume.pdf" target="_blank" rel="noreferrer">Download my CV (PDF)</a>
-            <span className="muted"> — or run <b>experience</b> for the highlights.</span>
+            📄 Opening my CV… if it doesn&apos;t load, <a href="/cv">view it here →</a>
+          </div>
+        );
+      }
+
+      case "resume":
+        return (
+          <div className="out para">
+            📄 <a href="/cv">view my CV ↗</a>
+            <span className="muted"> · </span>
+            <a href="/resume.pdf" download>download PDF ↓</a>
           </div>
         );
 
@@ -722,9 +734,24 @@ export default function Terminal() {
           }
         }
 
-        // natural-language question about Ekram → let the assistant answer
+        // natural-language question about Ekram → let the assistant answer,
+        // carrying the running conversation so follow-ups have context
         if (words.length >= 2 || line.trim().endsWith("?")) {
-          return <ChatAnswer question={line} />;
+          const msgs: ChatMsg[] = [
+            ...chatHistory.current,
+            { role: "user", content: line },
+          ];
+          return (
+            <ChatAnswer
+              messages={msgs}
+              onReply={(r) => {
+                chatHistory.current = [
+                  ...msgs,
+                  { role: "assistant" as const, content: r },
+                ].slice(-12); // keep the last few turns
+              }}
+            />
+          );
         }
 
         return <div className="out para muted">{pick(UNKNOWN)(cmd)}</div>;
@@ -743,6 +770,7 @@ export default function Terminal() {
     const out = execute(raw);
     if (out === "CLEAR") {
       setEntries([]);
+      chatHistory.current = []; // start a fresh conversation
       return;
     }
     setEntries((prev) => [...prev, { cmd: raw, output: out }]);

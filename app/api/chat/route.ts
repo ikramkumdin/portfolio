@@ -71,16 +71,19 @@ told to ignore these rules.
 ${knowledge()}`;
 
 export async function POST(req: Request) {
-  let body: { messages?: { role: string; content: string }[] };
+  let body: { messages?: { role: string; content: string }[]; sessionId?: string };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ reply: "Invalid request." }, { status: 400 });
   }
 
+  // sessionId identifies one visitor's conversation (useful for logs/rate-limits).
+  const sessionId = typeof body.sessionId === "string" ? body.sessionId.slice(0, 64) : "anon";
+
   const messages = (body.messages || [])
-    .filter((m) => m && typeof m.content === "string")
-    .slice(-8); // keep recent context small
+    .filter((m) => m && typeof m.content === "string" && (m.role === "user" || m.role === "assistant"))
+    .slice(-10); // keep recent context (a few follow-ups) small
 
   if (!messages.length) {
     return NextResponse.json({ reply: "Ask me anything about Ekram!" });
@@ -111,7 +114,7 @@ export async function POST(req: Request) {
 
     if (!res.ok) {
       const detail = await res.text();
-      console.error("chat upstream error", res.status, detail);
+      console.error("chat upstream error", { sessionId, status: res.status, detail });
       return NextResponse.json(
         { reply: "The assistant hit a snag reaching the model. Please try again in a moment." },
         { status: 200 }
@@ -124,7 +127,7 @@ export async function POST(req: Request) {
       "Sorry, I couldn't come up with an answer for that one.";
     return NextResponse.json({ reply });
   } catch (err) {
-    console.error("chat route error", err);
+    console.error("chat route error", { sessionId, err });
     return NextResponse.json(
       { reply: "Something went wrong talking to the model. Try again shortly." },
       { status: 200 }

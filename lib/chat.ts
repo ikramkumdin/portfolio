@@ -1,12 +1,26 @@
 export type ChatMsg = { role: "user" | "assistant"; content: string };
 
-// Send the conversation to the server route and get Ekram-assistant's reply.
+// A per-tab session id so the assistant can follow a continuous conversation.
+let sessionId = "";
+export function getSessionId(): string {
+  if (typeof window === "undefined") return "";
+  if (!sessionId) {
+    try {
+      sessionId = crypto.randomUUID();
+    } catch {
+      sessionId = "s-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+  }
+  return sessionId;
+}
+
+// Send the running conversation to the server route and get the reply.
 export async function askEkram(messages: ChatMsg[]): Promise<string> {
   try {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ messages }),
+      body: JSON.stringify({ messages, sessionId: getSessionId() }),
     });
     const data = await res.json();
     return data?.reply || "Sorry, no answer came back.";

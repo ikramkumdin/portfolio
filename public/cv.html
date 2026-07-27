@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekram Kumdin — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f0c; --bg2:#0d1410; --card:#111a14; --border:#1e2b22;
+  --text:#e8f0ea; --muted:#8fa398; --accent:#3dff8f; --accent-ink:#05140b;
+}
+[data-theme="light"]{
+  --bg:#f4f7f4; --bg2:#e7ece8; --card:#fff; --border:#dbe4dd;
+  --text:#101a13; --muted:#5c6e62; --accent:#0a9552; --accent-ink:#fff;
+}
+*{box-sizing:border-box;margin:0;}
+html,body{height:100%;}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  display:flex; flex-direction:column; transition:background .3s,color .3s;
+}
+a{color:var(--accent); text-decoration:none;}
+.bar{
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  padding:12px 24px; background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(12px); border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:5;
+}
+.logo{font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:var(--accent);}
+.title{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--muted);}
+.spacer{flex:1;}
+.bar .link{color:var(--muted); font-size:14px;}
+.bar .link:hover{color:var(--accent);}
+#themeToggle{font-family:'JetBrains Mono',monospace; font-size:12px; padding:7px 12px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer;}
+#themeToggle:hover{border-color:var(--accent); color:var(--accent);}
+.dl{display:inline-flex; align-items:center; gap:6px; background:var(--accent); color:var(--accent-ink); font-weight:600; font-size:14px; padding:8px 16px; border-radius:9px;}
+.dl:hover{color:var(--accent-ink); transform:translateY(-1px);}
+
+/* PDF document viewer */
+.viewer{flex:1; min-height:0; overflow-y:auto; background:var(--bg2); padding:28px 16px 40px;}
+.pages{display:flex; flex-direction:column; align-items:center; gap:22px;}
+.pdfpage{
+  max-width:100%; border-radius:4px; background:#fff;
+  box-shadow:0 10px 34px rgba(0,0,0,.45);
+}
+.status{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--muted); padding:40px; text-align:center;}
+.status a{font-weight:600;}
+</style>
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="/">ekram@kumdin:~$</a>
+    <span class="title">~/cv.pdf</span>
+    <span class="spacer"></span>
+    <a class="link" href="/">‹ terminal</a>
+    <a class="link" href="/gui">gui</a>
+    <button id="themeToggle">light</button>
+    <a class="dl" href="/resume.pdf" download>↓ Download</a>
+  </header>
+
+  <main class="viewer">
+    <div class="pages" id="pages"><div class="status">rendering CV…</div></div>
+  </main>
+
+<script>
+  // theme shared with terminal + GUI
+  const root = document.documentElement, toggle = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('ek-theme');
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  syncToggle();
+  toggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('ek-theme', next);
+    syncToggle();
+  });
+  function syncToggle(){ toggle.textContent = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; }
+</script>
+
+<!-- PDF.js: render the real PDF pages to canvas so it looks like the document -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+  var pages = document.getElementById('pages');
+  if (!window.pdfjsLib) {
+    pages.innerHTML = '<div class="status">Couldn\'t load the viewer — <a href="/resume.pdf" target="_blank">open the CV ↗</a></div>';
+    return;
+  }
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  function widthTarget() { return Math.min(pages.clientWidth - 4, 900); }
+
+  pdfjsLib.getDocument('/resume.pdf').promise.then(function (pdf) {
+    pages.innerHTML = '';
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var chain = Promise.resolve();
+    for (var n = 1; n <= pdf.numPages; n++) {
+      (function (num) {
+        chain = chain.then(function () {
+          return pdf.getPage(num).then(function (page) {
+            var base = page.getViewport({ scale: 1 });
+            var cssW = widthTarget();
+            var scale = cssW / base.width;
+            var vp = page.getViewport({ scale: scale * dpr });
+            var canvas = document.createElement('canvas');
+            canvas.className = 'pdfpage';
+            canvas.width = vp.width;
+            canvas.height = vp.height;
+            canvas.style.width = cssW + 'px';
+            canvas.style.height = (vp.height / dpr) + 'px';
+            pages.appendChild(canvas);
+            return page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+          });
+        });
+      })(n);
+    }
+    return chain;
+  }).catch(function () {
+    pages.innerHTML = '<div class="status">Couldn\'t render the PDF — <a href="/resume.pdf" target="_blank">open it in a new tab ↗</a></div>';
+  });
+})();
+</script>
+</body>
+</html>

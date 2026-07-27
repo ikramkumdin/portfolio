@@ -103,6 +103,15 @@ export const projects = [
     desc: "This site — an interactive terminal + graphical portfolio with light/dark theming, a command interpreter, and an AI assistant that answers recruiter questions. Built with Next.js and deployed on Vercel.",
   },
   {
+    name: "Autograph",
+    org: "Personal project",
+    orgUrl: "",
+    repo: "https://github.com/ikramkumdin/autograph", // make this repo public for the link to work
+    demo: "https://autograph-six.vercel.app/en",
+    stack: "Next.js 16 · React 19 · TypeScript · Supabase · Tailwind v4",
+    desc: "A bilingual (Amharic/English) web app that recreates the childhood autograph book online. Owners create a themed book, share a link or QR code, and friends contribute decorated pages — meeting the owner, answering questions, and dropping photos, notes, and stickers onto a drag-and-drop canvas. Owners moderate submissions, then read everything in an animated 3D flip-book. 10 themes, magic-link auth, full i18n, and RLS-secured, privacy-first data.",
+  },
+  {
     name: "tenx SaaS Management System",
     org: "10 Academy",
     orgUrl: "https://www.10academy.org",
