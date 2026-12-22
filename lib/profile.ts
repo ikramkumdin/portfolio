@@ -112,6 +112,15 @@ export const projects = [
     desc: "A bilingual (Amharic/English) web app that recreates the childhood autograph book online. Owners create a themed book, share a link or QR code, and friends contribute decorated pages — meeting the owner, answering questions, and dropping photos, notes, and stickers onto a drag-and-drop canvas. Owners moderate submissions, then read everything in an animated 3D flip-book. 10 themes, magic-link auth, full i18n, and RLS-secured, privacy-first data.",
   },
   {
+    name: "Wazi Journal",
+    org: "Personal project",
+    orgUrl: "",
+    repo: "", // add "https://github.com/ikramkumdin/wazi-journal" once the repo is public
+    demo: "https://wazi-journal.vercel.app",
+    stack: "GitHub Actions · Node.js · Claude API · Vercel",
+    desc: "A self-updating morning news brief on AI, cybersecurity, world affairs and Ethiopia — \"the world, thoughtfully told.\" A scheduled GitHub Actions job reads ~17 RSS/Atom feeds, uses Claude to pick stories and write short summaries (plus a \"detection angle\" for each security story), commits the edition as JSON, and Vercel redeploys. Installable as a phone web app with saved stories, weekly and monthly highlights, and an archive. No server, no database.",
+  },
+  {
     name: "tenx SaaS Management System",
     org: "10 Academy",
     orgUrl: "https://www.10academy.org",
