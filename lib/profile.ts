@@ -106,7 +106,7 @@ export const projects = [
     name: "Autograph",
     org: "Personal project",
     orgUrl: "",
-    repo: "https://github.com/ikramkumdin/autograph", // make this repo public for the link to work
+    repo: "https://github.com/ikramkumdin/autograph",
     demo: "https://autograph-six.vercel.app/en",
     stack: "Next.js 16 · React 19 · TypeScript · Supabase · Tailwind v4",
     desc: "A bilingual (Amharic/English) web app that recreates the childhood autograph book online. Owners create a themed book, share a link or QR code, and friends contribute decorated pages — meeting the owner, answering questions, and dropping photos, notes, and stickers onto a drag-and-drop canvas. Owners moderate submissions, then read everything in an animated 3D flip-book. 10 themes, magic-link auth, full i18n, and RLS-secured, privacy-first data.",
