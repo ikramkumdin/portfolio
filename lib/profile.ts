@@ -121,6 +121,15 @@ export const projects = [
     desc: "A self-updating morning news brief on AI, cybersecurity, world affairs and Ethiopia — \"the world, thoughtfully told.\" A scheduled GitHub Actions job reads ~17 RSS/Atom feeds, uses Claude to pick stories and write short summaries (plus a \"detection angle\" for each security story), commits the edition as JSON, and Vercel redeploys. Installable as a phone web app with saved stories, weekly and monthly highlights, and an archive. No server, no database.",
   },
   {
+    name: "Hikaya",
+    org: "Personal project",
+    orgUrl: "",
+    repo: "", // add "https://github.com/ikramkumdin/hikaya" once the repo is public
+    demo: "https://hikaya-sandy.vercel.app",
+    stack: "Next.js 16 · React 19 · TypeScript · IndexedDB · PWA · Vitest",
+    desc: "\"Every journey has a story.\" A travel journal that turns your trip memories and photos into a printable book. Write a memory, pick one of six page layouts or design the page yourself with a drag-and-drop editor (snapping, layers, undo), and preview it as a 3D page-turning book before saving a PDF. One shared TypeScript book engine handles pagination and rendering, so the preview, the flipbook and the PDF always match. Private by design: journals and photos stay on the device, with one-file backups to Google Drive. Installs on a phone like an app.",
+  },
+  {
     name: "tenx SaaS Management System",
     org: "10 Academy",
     orgUrl: "https://www.10academy.org",
