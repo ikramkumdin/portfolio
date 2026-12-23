@@ -115,7 +115,7 @@ export const projects = [
     name: "Wazi Journal",
     org: "Personal project",
     orgUrl: "",
-    repo: "", // add "https://github.com/ikramkumdin/wazi-journal" once the repo is public
+    repo: "https://github.com/ikramkumdin/wazi-journal",
     demo: "https://wazi-journal.vercel.app",
     stack: "GitHub Actions · Node.js · Claude API · Vercel",
     desc: "A self-updating morning news brief on AI, cybersecurity, world affairs and Ethiopia — \"the world, thoughtfully told.\" A scheduled GitHub Actions job reads ~17 RSS/Atom feeds, uses Claude to pick stories and write short summaries (plus a \"detection angle\" for each security story), commits the edition as JSON, and Vercel redeploys. Installable as a phone web app with saved stories, weekly and monthly highlights, and an archive. No server, no database.",
