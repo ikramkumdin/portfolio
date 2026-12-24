@@ -109,7 +109,7 @@ export const projects = [
     repo: "https://github.com/ikramkumdin/autograph",
     demo: "https://autograph-six.vercel.app/en",
     stack: "Next.js 16 · React 19 · TypeScript · Supabase · Tailwind v4",
-    desc: "A bilingual (Amharic/English) web app that recreates the childhood autograph book online. Owners pick a cover from ten hardcover designs, share a link or QR code, and friends each sign a page with a note, photos, stickers and doodles on a drag-and-drop canvas, no account needed. Owners approve pages, then read everything in an animated 3D flip-book. Lavender-and-blush landing page with a real-looking open book full of friends' handwriting, installable on phones, magic-link auth, full i18n and RLS-secured, privacy-first data.",
+    desc: "A bilingual (Amharic/English) web app that recreates the childhood autograph book online. Owners pick a cover from ten hardcover designs, share a link or QR code, and friends each sign a page with a note, photos, stickers and doodles on a drag-and-drop canvas, no account needed. Owners approve pages, then read everything in an animated 3D flip-book. Lavender-and-blush landing page with a real-looking open book full of friends' handwriting, magic-link auth, full i18n and RLS-secured, privacy-first data.",
   },
   {
     name: "Wazi Journal",
