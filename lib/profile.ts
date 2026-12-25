@@ -103,6 +103,15 @@ export const projects = [
     desc: "This site — an interactive terminal + graphical portfolio with light/dark theming, a command interpreter, and an AI assistant that answers recruiter questions. Built with Next.js and deployed on Vercel.",
   },
   {
+    name: "Lifolio",
+    org: "Personal project",
+    orgUrl: "",
+    repo: "https://github.com/ikramkumdin/lifolio",
+    demo: "https://lifolio-chi.vercel.app",
+    stack: "React 19 · TypeScript · Vite · IndexedDB · PWA",
+    desc: "\"Your life. Your wishes. Your experiences.\" A personal life portfolio that brings a wishlist, hobbies, projects and memories into one place. Track savings toward a wish, log practice hours and weekly streaks for a hobby, and tick off project milestones. When something is done, a \"What I gained\" reflection records what you learned, how it felt and whether you'd do it again, and it lands on a Memories wall of polaroids. Also has a timeline, a year in review with badges, before-and-after photo comparisons, and sage or lavender themes. Private by design: everything stays on the device, with one-file backups. Installs on a phone like an app.",
+  },
+  {
     name: "Autograph",
     org: "Personal project",
     orgUrl: "",
